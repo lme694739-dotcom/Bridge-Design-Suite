@@ -1,178 +1,85 @@
-/**
- * ==========================================================
- * Bridge Design Suite
- * Version 0.1.0
- * Application Entry Point
- * ==========================================================
- */
+import { ProjectPage } from "../ui/ProjectPage.js";
 
-function createLayout() {
+const app = document.getElementById("app");
 
-    const app = document.getElementById("app");
+app.innerHTML = `
 
-    app.innerHTML = `
-        <div class="layout">
+<div class="layout">
 
-            <aside class="sidebar">
+    <aside class="sidebar">
 
-                <div class="logo">
-                    <h1>BDS</h1>
-                    <p>Bridge Design Suite</p>
-                </div>
+        <div class="logo">
 
-                <nav>
+            <h1>BDS</h1>
 
-                    <button class="nav-btn active"
-                        data-page="dashboard">
-                        Dashboard
-                    </button>
-
-                    <button class="nav-btn"
-                        data-page="geometry">
-                        Geometry
-                    </button>
-
-                    <button class="nav-btn"
-                        data-page="soil">
-                        Soil
-                    </button>
-
-                    <button class="nav-btn"
-                        data-page="loads">
-                        Loads
-                    </button>
-
-                    <button class="nav-btn"
-                        data-page="analysis">
-                        Analysis
-                    </button>
-
-                    <button class="nav-btn"
-                        data-page="report">
-                        Report
-                    </button>
-
-                    <button class="nav-btn"
-                        data-page="settings">
-                        Settings
-                    </button>
-
-                </nav>
-
-            </aside>
-
-            <main class="main">
-
-                <header class="toolbar">
-
-                    <h2>Bridge Design Suite</h2>
-
-                    <span class="version">
-                        Version 0.1.0
-                    </span>
-
-                </header>
-
-                <section id="page">
-
-                </section>
-
-                <footer class="statusbar">
-
-                    Ready
-
-                </footer>
-
-            </main>
-
-        </div>
-    `;
-
-}
-
-function showDashboard() {
-
-    const page = document.getElementById("page");
-
-    page.innerHTML = `
-
-        <h1>Dashboard</h1>
-
-        <div class="card">
-
-            <h3>Welcome</h3>
-
-            <p>
-
-            Welcome to Bridge Design Suite.
-
-            This software will be used to design
-            gravity bridge abutments.
-
-            </p>
+            <p>Bridge Design Studio</p>
 
         </div>
 
-    `;
+        <nav>
 
-}
+            <button class="nav-btn active">
 
-function registerNavigation(){
+                Project
 
-    document
-    .querySelectorAll(".nav-btn")
-    .forEach(button=>{
+            </button>
 
-        button.onclick=()=>{
+            <button class="nav-btn">
 
-            document
-            .querySelectorAll(".nav-btn")
-            .forEach(b=>b.classList.remove("active"));
+                Geometry
 
-            button.classList.add("active");
+            </button>
 
-            const page=button.dataset.page;
+            <button class="nav-btn">
 
-            switch(page){
+                Materials
 
-                case "dashboard":
+            </button>
 
-                    showDashboard();
+            <button class="nav-btn">
 
-                    break;
+                Soil
 
-                default:
+            </button>
 
-                    document
-                    .getElementById("page")
-                    .innerHTML=`
+            <button class="nav-btn">
 
-                        <h1>${page}</h1>
+                Loads
 
-                        <div class="card">
+            </button>
 
-                        Module under construction.
+            <button class="nav-btn">
 
-                        </div>
+                Analysis
 
-                    `;
+            </button>
 
-            }
+        </nav>
 
-        };
+    </aside>
 
-    });
+    <main class="main">
 
-}
+        <header class="toolbar">
 
-function start(){
+            <h2>Bridge Design Studio</h2>
 
-    createLayout();
+        </header>
 
-    registerNavigation();
+        <section id="page">
 
-    showDashboard();
+        </section>
 
-}
+        <footer class="statusbar">
 
-start();
+            Ready
+
+        </footer>
+
+    </main>
+
+</div>
+
+`;
+
+document.getElementById("page").innerHTML = ProjectPage();
